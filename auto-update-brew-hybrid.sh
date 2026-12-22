@@ -149,6 +149,12 @@ send_email_notification() {
         return 0
     fi
 
+    # Never email the shipped placeholder address.
+    if [[ -z "$EMAIL_ADDRESS" || "$EMAIL_ADDRESS" == *"@example.com" ]]; then
+        print_warning "Email not sent: EMAIL_ADDRESS is still the placeholder. Notifications are not set up yet."
+        return 0
+    fi
+
     # Create temporary email file
     # Split so a failure actually stops us: there is no point building an
     # email body with nowhere to put it.
@@ -251,6 +257,13 @@ send_text_message() {
     # Never send anything in dry-run mode
     if [[ "$DRY_RUN" == "true" ]]; then
         print_status "[DRY-RUN] Would send text to $PHONE_NUMBER: $message"
+        return 0
+    fi
+
+    # Never message the shipped placeholder: an unedited script would text a
+    # number that may belong to a stranger on every scheduled run.
+    if [[ -z "$PHONE_NUMBER" || "$PHONE_NUMBER" == "+1234567890" ]]; then
+        print_warning "Text not sent: PHONE_NUMBER is still the placeholder. Notifications are not set up yet."
         return 0
     fi
 

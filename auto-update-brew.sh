@@ -133,6 +133,13 @@ send_text_message() {
         return 0
     fi
 
+    # Never message the shipped placeholder: an unedited script would text a
+    # number that may belong to a stranger on every scheduled run.
+    if [[ -z "$PHONE_NUMBER" || "$PHONE_NUMBER" == "+1234567890" ]]; then
+        print_warning "Text not sent: PHONE_NUMBER is still the placeholder. Notifications are not set up yet."
+        return 0
+    fi
+
     # Check if iMessage is available
     if ! command -v osascript &> /dev/null; then
         print_error "AppleScript not available for text messaging"

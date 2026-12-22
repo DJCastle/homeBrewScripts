@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **An unedited updater could message the placeholder contact.** Both updater
+  scripts ship with a placeholder phone number, and the hybrid one with a
+  placeholder email. A run that was never configured sent its "Skipped" notice
+  there. The scripts now refuse to send while either is still the placeholder
+  and say that notifications are not set up yet.
+
 ## v4.1.1 — Shell Hygiene (October 2026)
 
 Mostly mechanical, with one real bug found along the way.
