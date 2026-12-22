@@ -84,7 +84,7 @@ report that nothing is configured and carry on.
 - **Nothing by default** — no application is installed unless you list it
 - **Apple Silicon + Intel** — detects your architecture automatically
 - **Logging** — every action is recorded to `~/Library/Logs/`
-- **Safe to re-run** — scripts detect existing state and won't duplicate work
+- **Written to be re-run** — scripts skip steps that are already done; a re-run upgrades and cleans up again
 
 ## Requirements
 
