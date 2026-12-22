@@ -127,7 +127,7 @@ To keep everything updated automatically:
 ./setup-hybrid-notifications.sh
 ```
 
-This creates a scheduled task that runs updates in the background. It checks for WiFi and power before running, so it won't interrupt you.
+This run is real: it sends a test message to the email and phone number you type, and creates a scheduled task that runs updates in the background. Add `--dry-run` to look first. The task checks for WiFi and power before running; an update can still replace an app you have open.
 
 ## Logs
 

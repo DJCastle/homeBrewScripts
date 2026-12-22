@@ -77,7 +77,7 @@ LOG_FILE="$HOME/Library/Logs/HomebrewSetup.log"
 
 ### 4. Idempotent Operations
 ```bash
-# Safe to run multiple times
+# Written to be run more than once
 if brew list --cask "$app" >/dev/null 2>&1; then
     log_success "$app is already installed"
     return 0
